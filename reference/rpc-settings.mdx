@@ -1,0 +1,215 @@
+---
+title: "RPC Settings"
+description: "Configure your RPC provider for optimal Deriverse performance"
+---
+
+Deriverse connects to the Solana blockchain through RPC (Remote Procedure Call) providers. Choosing the right RPC provider can improve your trading experience with faster transactions and more reliable connections.
+
+## What is an RPC Provider?
+
+An RPC provider is a service that allows Deriverse to communicate with the Solana blockchain. It handles:
+
+- Sending your transactions to the network
+- Fetching real-time market data
+- Retrieving your account balances
+- Confirming transaction status
+
+<Info>
+Think of RPC providers as the "internet connection" between Deriverse and the Solana blockchain.
+</Info>
+
+## Available Providers
+
+Deriverse supports multiple RPC providers:
+
+| Provider | Description |
+|----------|-------------|
+| **Deriverse RPC Pool** | Default, optimized for Deriverse (recommended) |
+| **Solana** | Official Solana public RPC |
+
+<Tip>
+**Deriverse RPC Pool** is selected by default and optimized for the best trading experience.
+</Tip>
+
+## Viewing Current Provider
+
+Your current RPC provider is indicated by the RPC icon in the upper toolbar.
+
+<Steps>
+  <Step title="Locate RPC Icon">
+    Find the RPC provider icon in the upper toolbar (usually near your wallet address).
+  </Step>
+  
+  <Step title="Check Status">
+    The icon indicates your connection status:
+    - **Green/Active**: Connected and working
+    - **Yellow/Warning**: Slow or degraded
+    - **Red/Error**: Connection issues
+  </Step>
+</Steps>
+
+## Switching RPC Providers
+
+<Steps>
+  <Step title="Open RPC Settings">
+    Click on the RPC provider icon in the upper toolbar.
+  </Step>
+  
+  <Step title="Click RPC Provider Bar">
+    Click on the RPC provider selection bar to open the provider list.
+  </Step>
+  
+  <Step title="Verify Current Selection">
+    Check which provider is currently selected (shown with a checkmark or highlight).
+    
+    By default, **Deriverse RPC Pool** is selected.
+  </Step>
+  
+  <Step title="Select New Provider">
+    Click the radio button for your preferred provider (e.g., **Solana**).
+  </Step>
+  
+  <Step title="Confirm Selection">
+    Click the **Confirm** button to apply the change.
+    
+    <Check>
+    The modal closes and the platform reconnects using the new RPC provider.
+    </Check>
+  </Step>
+</Steps>
+
+### Verifying the Change
+
+After switching providers:
+
+1. Reopen the RPC provider modal
+2. Confirm the new provider is selected
+3. Check your browser's Network tab (DevTools) to verify new RPC endpoints are being used
+
+## When to Switch Providers
+
+Consider switching your RPC provider if you experience:
+
+<AccordionGroup>
+  <Accordion title="Slow Transaction Confirmations">
+    If transactions are taking longer than usual to confirm, try switching to a different provider. Network congestion affects different providers differently.
+  </Accordion>
+  
+  <Accordion title="Connection Timeouts">
+    Frequent disconnections or timeout errors may indicate issues with your current provider. Another provider may have better connectivity for your location.
+  </Accordion>
+  
+  <Accordion title="Data Loading Issues">
+    If charts, orderbooks, or balances aren't loading properly, the RPC connection might be having issues.
+  </Accordion>
+  
+  <Accordion title="Geographic Optimization">
+    Some providers have better performance in certain regions. If you're experiencing latency, try different providers.
+  </Accordion>
+</AccordionGroup>
+
+## Provider Recommendations
+
+### For Most Users
+
+**Deriverse RPC Pool** (Default)
+
+- Optimized specifically for Deriverse
+- Load-balanced for reliability
+- Best overall experience
+
+### If Experiencing Issues
+
+**Solana Public RPC**
+
+- Official Solana foundation endpoints
+- Good fallback option
+- May have rate limits during high traffic
+
+## Troubleshooting RPC Issues
+
+<AccordionGroup>
+  <Accordion title="Connection keeps dropping">
+    1. Switch to a different RPC provider
+    2. Check your internet connection stability
+    3. Disable VPN if using one (can cause routing issues)
+    4. Try refreshing the page
+  </Accordion>
+  
+  <Accordion title="Transactions failing">
+    1. Wait a moment and retry
+    2. Switch RPC providers
+    3. Check Solana network status for outages
+    4. Ensure sufficient SOL for transaction fees
+  </Accordion>
+  
+  <Accordion title="Data not updating">
+    1. Refresh the page
+    2. Check your internet connection
+    3. Switch to a different RPC provider
+    4. Clear browser cache if issues persist
+  </Accordion>
+  
+  <Accordion title="High latency">
+    1. Try different RPC providers
+    2. Check your internet speed
+    3. Use a wired connection instead of WiFi
+    4. Close other bandwidth-heavy applications
+  </Accordion>
+</AccordionGroup>
+
+## Understanding RPC Performance
+
+### What Affects RPC Speed
+
+| Factor | Impact |
+|--------|--------|
+| **Geographic distance** | Closer servers = lower latency |
+| **Network congestion** | High Solana activity slows all RPCs |
+| **Provider capacity** | Overloaded providers respond slower |
+| **Your internet** | Local connection quality matters |
+
+### Monitoring Connection
+
+The footer bar shows connection status:
+- **Green indicator**: Connected
+- **Cluster time**: UTC time from Solana (proves active connection)
+
+If the connection indicator turns yellow or red, or cluster time stops updating, your RPC connection may have issues.
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Start with Default" icon="check">
+    Use Deriverse RPC Pool unless you have specific issues
+  </Card>
+  
+  <Card title="Know Your Backup" icon="arrow-rotate-right">
+    Familiarize yourself with switching providers before you need to
+  </Card>
+  
+  <Card title="Check Status First" icon="signal">
+    Before blaming RPC, check your own internet connection
+  </Card>
+  
+  <Card title="Report Persistent Issues" icon="flag">
+    If problems continue across all providers, report to Deriverse support
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Start trading on Deriverse
+  </Card>
+  <Card title="Wallet Setup" icon="wallet" href="/account/wallet-setup">
+    Connect your wallet
+  </Card>
+  <Card title="Interface Guide" icon="desktop" href="/reference/interface">
+    Learn the trading interface
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Begin spot trading
+  </Card>
+</CardGroup>

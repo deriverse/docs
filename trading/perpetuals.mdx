@@ -1,0 +1,314 @@
+---
+title: "Perpetual Trading"
+description: "Trade perpetual swaps with leverage on Deriverse's fully on-chain perpetual engine"
+---
+
+Perpetual swaps (perps) allow you to trade with leverage without expiration dates. Deriverse's On-Chain Perpetual Engine (OPE) provides fully transparent, on-chain funding calculations and liquidations.
+
+## Prerequisites
+
+Before you can trade perpetuals on Deriverse, you need:
+
+1. A connected Solana wallet
+2. Deposited funds in your account
+3. A **Perp Account** (one-time purchase)
+
+<Warning>
+Trading perpetuals with leverage carries significant risk. You can lose more than your initial margin. Only trade with funds you can afford to lose.
+</Warning>
+
+## Setting Up Your Perp Account
+
+To access perpetual trading, you must first purchase a Perp Account.
+
+<Steps>
+  <Step title="Navigate to Perp">
+    Click on the **Perp** tab in the main navigation.
+    
+    If your wallet isn't connected, you'll see a "Connect Wallet" prompt instead of the trading interface.
+  </Step>
+  
+  <Step title="Buy Perp Account">
+    In the **Perp Account** panel, click the **Buy** button.
+    
+    Confirm the transaction in your wallet.
+    
+    <Check>
+    Once confirmed, your Perp Account is activated and trading controls become available.
+    </Check>
+  </Step>
+  
+  <Step title="Transfer Funds">
+    Click **Transfer to Perp** to move funds from your Spot balance to your Perp balance.
+    
+    1. Enter the amount of USDC to transfer
+    2. Click **Transfer to Perp**
+    3. Confirm the transaction
+    
+    <Check>
+    Your Perp balance updates to show the transferred amount.
+    </Check>
+  </Step>
+</Steps>
+
+<Info>
+The Perp Account is a one-time purchase. Once activated, you can trade perpetuals indefinitely.
+</Info>
+
+## Understanding the Perp Interface
+
+The Perp trading page displays several key components:
+
+| Component | Description |
+|-----------|-------------|
+| **Chart** | Price chart with multiple timeframes and modes |
+| **Order Panel** | Place Buy/Sell orders with Limit/Market types |
+| **Orderbook** | Live bids and asks for the current perp market |
+| **Recent Trades** | Latest executed trades |
+| **Open Orders** | Your active unfilled orders |
+| **Trade History** | Your past executed trades |
+| **Perp Account** | Position, PnL, balance, and margin information |
+
+### Selecting a Perp Market
+
+Click on the instrument selector to view available perpetual markets (e.g., SOL-PERP, BTC-PERP). Select your desired market to load its data.
+
+## Opening a Position
+
+### Long Position (Betting Price Goes Up)
+
+<Steps>
+  <Step title="Select Buy and Limit">
+    In the Order panel, click **Buy** and **Limit**.
+  </Step>
+  
+  <Step title="Set Your Price">
+    Enter a **price** equal to or higher than the Best Ask for immediate execution.
+    
+    <Tip>
+    Setting your price at or above the Best Ask ensures your order executes as a taker. Setting it below creates a resting order.
+    </Tip>
+  </Step>
+  
+  <Step title="Enter Quantity">
+    Enter the **quantity** (e.g., 1 contract).
+    
+    The Buy button becomes enabled when valid values are entered.
+  </Step>
+  
+  <Step title="Execute">
+    Click **Buy** and confirm the transaction in your wallet.
+    
+    <Check>
+    Your Position updates from 0 to your purchased quantity. A long position is now open.
+    </Check>
+  </Step>
+</Steps>
+
+### Short Position (Betting Price Goes Down)
+
+<Steps>
+  <Step title="Select Sell and Limit">
+    In the Order panel, click **Sell** and **Limit**.
+  </Step>
+  
+  <Step title="Set Your Price">
+    Enter a **price** equal to or lower than the Best Bid for immediate execution.
+  </Step>
+  
+  <Step title="Enter Quantity">
+    Enter the **quantity** to sell.
+  </Step>
+  
+  <Step title="Execute">
+    Click **Sell** and confirm the transaction.
+    
+    <Check>
+    Your Position updates to show a negative value, indicating a short position.
+    </Check>
+  </Step>
+</Steps>
+
+## Managing Positions
+
+### Viewing Your Position
+
+The **Perp Account** panel shows your current position status:
+
+| Field | Description |
+|-------|-------------|
+| **Position** | Current size (positive = long, negative = short) |
+| **Entry Price** | Average entry price of your position |
+| **Mark Price** | Current market price |
+| **Unrealized PnL** | Profit/loss if you closed now |
+| **Margin** | Collateral backing your position |
+| **Liquidation Price** | Price at which your position would be liquidated |
+
+### Increasing a Position
+
+To add to an existing position, simply place another order in the same direction:
+
+- **Long position**: Place another Buy order → Position size increases
+- **Short position**: Place another Sell order → Position size increases (more negative)
+
+### Reducing a Position
+
+To reduce your position, place an order in the opposite direction:
+
+- **Long position**: Place a Sell order smaller than your position → Partially closes the long
+- **Short position**: Place a Buy order smaller than your position → Partially closes the short
+
+### Closing a Position
+
+<Tabs>
+  <Tab title="Full Close">
+    To fully close your position:
+    
+    1. Place an opposite order equal to your position size
+       - Long position: Sell the same quantity
+       - Short position: Buy the same quantity
+    2. Confirm the transaction
+    
+    <Check>
+    Position returns to 0. Realized PnL is added to your balance.
+    </Check>
+  </Tab>
+  
+  <Tab title="Flip Position">
+    If your opposite order is **larger** than your current position:
+    
+    1. Your current position closes completely
+    2. A new position opens in the opposite direction
+    
+    Example: You have +5 long. You sell 8 contracts. Result: -3 short position.
+  </Tab>
+</Tabs>
+
+## Order Types for Perps
+
+### Market Orders
+
+Execute immediately at the best available price.
+
+<Steps>
+  <Step title="Select Market">
+    In the Order panel, choose **Buy** or **Sell** and select **Market**.
+  </Step>
+  
+  <Step title="Enter Quantity">
+    Specify how many contracts you want to trade.
+  </Step>
+  
+  <Step title="Execute">
+    Click the action button and confirm. Your order fills instantly.
+  </Step>
+</Steps>
+
+### Limit Orders
+
+Specify your exact price. The order remains open until filled or cancelled.
+
+<AccordionGroup>
+  <Accordion title="GTC (Good Till Cancelled)">
+    Default behavior. Your order stays in the orderbook until:
+    - Completely filled
+    - You cancel it manually
+  </Accordion>
+  
+  <Accordion title="IOC (Immediate or Cancel)">
+    Fills immediately against available liquidity. Any unfilled portion cancels instantly. Does not rest in the orderbook.
+  </Accordion>
+</AccordionGroup>
+
+## Managing Open Orders
+
+### Viewing Orders
+
+The **Open Orders** tab shows all your active perp orders with:
+- Market
+- Side (Buy/Sell)
+- Type (Limit/Market)
+- Price
+- Original and remaining quantity
+- Status
+
+### Cancelling Orders
+
+<Steps>
+  <Step title="Find Your Order">
+    Navigate to the **Open Orders** tab.
+  </Step>
+  
+  <Step title="Cancel">
+    Click the **X** button next to the order.
+  </Step>
+  
+  <Step title="Confirm">
+    Approve the cancellation in your wallet.
+    
+    <Check>
+    Order is removed from Open Orders and the orderbook.
+    </Check>
+  </Step>
+</Steps>
+
+## Transferring Funds
+
+### Transfer to Perp
+
+Move funds from Spot to Perp for trading:
+
+1. Click **Transfer to Perp**
+2. Enter the USDC amount
+3. Confirm the transaction
+
+### Transfer from Perp
+
+Move funds from Perp back to Spot:
+
+1. Click **Transfer from Perp**
+2. Enter the amount
+3. Confirm the transaction
+
+<Note>
+You can only withdraw funds not being used as margin. Ensure your position has sufficient remaining margin before transferring.
+</Note>
+
+## Risk Management
+
+### Understanding Liquidation
+
+If your position's unrealized loss approaches your margin, it may be liquidated:
+
+- Monitor your **Liquidation Price** in the Perp Account panel
+- Keep sufficient margin to avoid liquidation
+- Consider reducing position size in volatile markets
+
+### Funding Rate
+
+Perpetual swaps use funding payments to keep prices aligned with spot:
+
+- Funding is calculated and settled on-chain
+- Long positions pay shorts (or vice versa) depending on the rate
+- Check the current funding rate in the Details view
+
+<Warning>
+Deriverse uses a socialized loss mechanism for protocol solvency. In extreme market conditions, profitable positions may share in counterparty losses.
+</Warning>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Order Types" icon="list-check" href="/trading/order-types">
+    Learn about all available order types in detail
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Trade on the spot market without leverage
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    View all your positions and balances
+  </Card>
+  <Card title="Key Concepts" icon="book" href="/reference/concepts">
+    Understand the On-Chain Perpetual Engine
+  </Card>
+</CardGroup>

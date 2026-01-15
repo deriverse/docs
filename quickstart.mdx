@@ -1,80 +1,150 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Connect your wallet and make your first trade on Deriverse in under 5 minutes"
 ---
 
-## Get started in three steps
+This guide walks you through connecting your Solana wallet, depositing funds, and executing your first trade on Deriverse.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+Before you begin, make sure you have:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+- A Solana wallet extension installed (Phantom or Solflare recommended)
+- SOL in your wallet for transaction fees
+- USDC or other supported tokens for trading
+
+<Tip>
+New to Solana wallets? Download [Phantom](https://phantom.app) or [Solflare](https://solflare.com) and create a new wallet.
+</Tip>
+
+## Connect Your Wallet
+
+<Steps>
+  <Step title="Open Deriverse">
+    Navigate to the Deriverse trading platform and click **Start Trading** on the welcome screen.
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    The platform opens with available tabs and trading functionality visible.
+  </Step>
+  
+  <Step title="Click Connect Wallet">
+    Click the **Connect Wallet** button in the top navigation bar.
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    A disclaimer window appears below the button.
+  </Step>
+  
+  <Step title="Accept the Disclaimer">
+    Read and accept the terms by clicking **Accept**.
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    A list of available wallet options appears.
+  </Step>
+  
+  <Step title="Select Your Wallet">
+    Choose your wallet (Phantom, Solflare, or another supported wallet) and click on it.
+  </Step>
+  
+  <Step title="Approve the Connection">
+    Confirm the connection request in your wallet's popup window.
+    
+    <Check>
+    Once connected, the **Connect Wallet** button updates to show your wallet logo, partial address, and a dropdown arrow.
+    </Check>
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+After connecting, check the footer bar at the bottom of the page. You should see:
+- Build version
+- Cluster time (UTC)
+- Green "Connected" status indicator
+- Your SOL balance
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+## Deposit Funds
 
-### Step 3: Go live
+To start trading, you need to deposit funds into your Deriverse account.
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+<Steps>
+  <Step title="Open Deposit Modal">
+    Click the **Deposit** button in the account panel.
+    
+    The deposit modal opens.
+  </Step>
+  
+  <Step title="Select Amount">
+    Use the percentage buttons (25%, 50%, 75%, 100%) or enter a custom amount manually.
+  </Step>
+  
+  <Step title="Confirm Deposit">
+    Click **Deposit SOL** (or the relevant token button).
+  </Step>
+  
+  <Step title="Approve Transaction">
+    Confirm the transaction in your wallet popup.
+    
+    <Check>
+    A success notification appears in the bottom-left corner of the screen. Your balance updates to reflect the deposit.
+    </Check>
+  </Step>
+</Steps>
 
-## Next steps
+<Info>
+After your first successful deposit, your account is activated and you receive a unique **Client ID**. You can see this in the footer bar.
+</Info>
 
-Now that you have your docs running, explore these key features:
+## Make Your First Trade
+
+Now you're ready to execute your first spot trade.
+
+<Steps>
+  <Step title="Select Trading Pair">
+    On the Spot trading page, ensure the correct instrument is selected (e.g., SOL/USDC).
+    
+    The orderbook, order form, and charts display for your selected pair.
+  </Step>
+  
+  <Step title="Choose Order Type">
+    In the **Place Spot Order** panel:
+    - Click **Buy** to purchase the base token
+    - Select **Market** for immediate execution at the best available price
+  </Step>
+  
+  <Step title="Enter Quantity">
+    Enter the number of tokens you want to buy in the **Quantity** field.
+    
+    Review the estimation data:
+    - **Filled**: Amount expected to execute
+    - **Average Price**: Weighted execution price
+    - **Fees**: Trading fee in USDC
+    - **Impact**: Price impact on the market
+  </Step>
+  
+  <Step title="Execute Trade">
+    Click the **Buy** button and confirm the transaction in your wallet popup.
+    
+    <Check>
+    Your trade executes immediately. You'll see:
+    - A success notification
+    - Updated balances (SOL increased, USDC decreased)
+    - A new entry in your Trade History
+    </Check>
+  </Step>
+</Steps>
+
+## Next Steps
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Spot Trading Guide" icon="arrow-right-arrow-left" href="/trading/spot">
+    Master market orders, limit orders, and advanced order types
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Learn to trade perpetual swaps with leverage
+  </Card>
+  <Card title="Portfolio Management" icon="wallet" href="/account/portfolio">
+    Track your balances, positions, and trade history
+  </Card>
+  <Card title="Liquidity Pools" icon="droplet" href="/trading/liquidity-pools">
+    Earn fees by providing liquidity
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+<Warning>
+Trading involves risk. Never trade more than you can afford to lose. Start with small amounts while learning the platform.
+</Warning>

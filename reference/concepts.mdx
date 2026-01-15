@@ -1,0 +1,299 @@
+---
+title: "Key Concepts"
+description: "Understanding the core technology behind Deriverse: DLS, OPE, and PSO"
+---
+
+Deriverse is built on three innovative technologies that set it apart from traditional decentralized exchanges. This guide explains these core concepts and how they benefit traders and liquidity providers.
+
+## Dual Liquidity Spot (DLS)
+
+The Dual Liquidity Spot engine combines the best of two trading systems: Automated Market Makers (AMMs) and Central Limit Order Books (CLOBs).
+
+### How DLS Works
+
+```mermaid
+flowchart LR
+    subgraph DLS [Dual Liquidity Spot]
+        AMM[AMM Liquidity]
+        CLOB[Order Book]
+    end
+    
+    Taker[Taker Order] --> Router[Smart Router]
+    Router --> AMM
+    Router --> CLOB
+    AMM --> Execution[Best Execution]
+    CLOB --> Execution
+```
+
+When you place a trade:
+
+1. Your order is routed through the DLS engine
+2. The engine finds the best price across both AMM and orderbook liquidity
+3. Your order executes at the optimal price
+
+### Benefits for Traders
+
+<CardGroup cols={2}>
+  <Card title="Zero Bid-Ask Spread" icon="arrows-left-right-to-line">
+    On blue-chip pairs (SOL, BTC, ETH), takers experience zero spread due to combined liquidity
+  </Card>
+  <Card title="Best Execution" icon="bullseye">
+    Smart routing ensures you always get the best available price
+  </Card>
+  <Card title="Deep Liquidity" icon="water">
+    Combined AMM and CLOB liquidity reduces slippage on large orders
+  </Card>
+  <Card title="Price Discovery" icon="magnifying-glass-chart">
+    The orderbook enables precise price discovery while AMM provides guaranteed liquidity
+  </Card>
+</CardGroup>
+
+### Benefits for Liquidity Providers
+
+<CardGroup cols={2}>
+  <Card title="Impermanent Loss Protection" icon="shield-halved">
+    DLS design protects LPs from traditional AMM impermanent loss
+  </Card>
+  <Card title="Fee Earnings" icon="coins">
+    Earn trading fees proportional to your liquidity contribution
+  </Card>
+</CardGroup>
+
+### Technical Details
+
+<AccordionGroup>
+  <Accordion title="AMM Component">
+    The AMM provides:
+    - Constant liquidity at all times
+    - Automatic rebalancing
+    - No active management required
+    
+    LPs deposit tokens and receive LP tokens representing their share.
+  </Accordion>
+  
+  <Accordion title="CLOB Component">
+    The order book provides:
+    - Precise limit orders
+    - Price improvement opportunities
+    - Professional trading features (GTC, IOC)
+    
+    Market makers can provide tighter spreads on specific price levels.
+  </Accordion>
+  
+  <Accordion title="Smart Routing">
+    The DLS router:
+    - Evaluates both liquidity sources for each order
+    - Splits orders across sources when beneficial
+    - Guarantees best execution price
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## On-Chain Perpetual Engine (OPE)
+
+The On-Chain Perpetual Engine powers Deriverse's perpetual swap trading with complete on-chain transparency.
+
+### What Makes OPE Unique
+
+Unlike traditional perpetual exchanges that rely on off-chain components, OPE runs entirely on Solana:
+
+| Traditional Perp DEX | Deriverse OPE |
+|---------------------|---------------|
+| Off-chain funding calculations | On-chain funding payments |
+| Keeper networks for liquidations | Deterministic on-chain liquidations |
+| Oracle dependency | Oracle-less design |
+| Centralized risk | Fully decentralized |
+
+### Core Features
+
+<CardGroup cols={2}>
+  <Card title="Fully On-Chain" icon="link">
+    All calculations, settlements, and liquidations happen on Solana with complete transparency
+  </Card>
+  <Card title="No Oracle Dependency" icon="tower-broadcast">
+    Endogenous pricing from the internal spot market eliminates oracle manipulation risks
+  </Card>
+  <Card title="No Keeper Networks" icon="gears">
+    Deterministic execution without relying on external keeper infrastructure
+  </Card>
+  <Card title="Socialized Losses" icon="users">
+    Advanced mechanism protects protocol solvency in extreme market conditions
+  </Card>
+</CardGroup>
+
+### How Perpetuals Work
+
+Perpetual swaps are derivative contracts that:
+
+1. **Track an underlying asset** (e.g., SOL) without expiration
+2. **Allow leverage** - trade with more than your deposited capital
+3. **Use funding payments** to keep perp price aligned with spot price
+
+### Funding Rate
+
+The funding rate incentivizes price convergence:
+
+- **Positive funding**: Longs pay shorts (perp price above spot)
+- **Negative funding**: Shorts pay longs (perp price below spot)
+
+<Info>
+Funding calculations happen on-chain, ensuring transparency and preventing manipulation.
+</Info>
+
+### Liquidation Mechanism
+
+When a position's losses approach its margin:
+
+1. The on-chain engine detects the liquidation threshold
+2. Position is automatically closed at market price
+3. Remaining collateral (if any) is returned
+4. No keeper intervention required
+
+<Warning>
+Always monitor your liquidation price and maintain sufficient margin to avoid forced closure.
+</Warning>
+
+### Socialized Losses
+
+In extreme market conditions where losses exceed available collateral:
+
+- The protocol uses a socialized loss mechanism
+- Profitable positions may share in counterparty losses
+- This protects overall protocol solvency
+
+---
+
+## Per Strike Orderbook (PSO)
+
+<Note>
+The Per Strike Orderbook for options trading is coming in Deriverse v2.
+</Note>
+
+The PSO is an innovative on-chain orderbook designed specifically for options trading.
+
+### What PSO Enables
+
+<CardGroup cols={2}>
+  <Card title="Deep Options Liquidity" icon="water">
+    Unified liquidity across strike prices
+  </Card>
+  <Card title="Cross-Strike Liquidity" icon="arrows-cross">
+    Single orders can execute across multiple strikes
+  </Card>
+  <Card title="Better Price Discovery" icon="chart-line">
+    Orderbook model enables precise options pricing
+  </Card>
+  <Card title="Full Collateralization" icon="vault">
+    All short positions fully backed for protocol safety
+  </Card>
+</CardGroup>
+
+### Cross-Strike Liquidity (CSL)
+
+The PSO introduces Cross-Strike Liquidity:
+
+- **Buy orders**: Can execute across multiple strikes with linear price interpolation
+- **Sell orders**: Matched bilaterally for conservative off-strike pricing
+
+This innovation provides deeper liquidity than traditional strike-by-strike matching.
+
+### Collateralization
+
+For protocol safety:
+- All short options positions are **fully collateralized**
+- Backed by the actual asset token
+- No under-collateralization risk
+
+---
+
+## Protocol Architecture
+
+Deriverse's architecture consolidates all trading products into a unified system:
+
+```mermaid
+flowchart TB
+    subgraph Interface [Trading Interface]
+        Spot[Spot Trading]
+        Perp[Perpetuals]
+        Options[Options v2]
+    end
+    
+    subgraph Engine [Trading Engines]
+        DLS[Dual Liquidity Spot]
+        OPE[On-Chain Perp Engine]
+        PSO[Per Strike Orderbook]
+    end
+    
+    subgraph Foundation [Solana Foundation]
+        Accounts[User Accounts]
+        Matching[Matching Engine]
+        Settlement[Settlement Layer]
+    end
+    
+    Spot --> DLS
+    Perp --> OPE
+    Options --> PSO
+    DLS --> Matching
+    OPE --> Matching
+    PSO --> Matching
+    Matching --> Settlement
+    Settlement --> Accounts
+```
+
+### Key Architecture Benefits
+
+<AccordionGroup>
+  <Accordion title="Unified Trading Account">
+    One account for all trading activities:
+    - Spot, perps, and options share margin where applicable
+    - Simplified fund management
+    - Single interface for all markets
+  </Accordion>
+  
+  <Accordion title="Fully On-Chain">
+    Every component runs on Solana:
+    - No off-chain order matching
+    - No admin controls
+    - Complete audit trail on blockchain
+  </Accordion>
+  
+  <Accordion title="Permissionless Listing">
+    Any asset can be listed without protocol approval:
+    - Permissionless market creation
+    - Community-driven asset expansion
+    - No gatekeeping
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Comparing to Other DEXs
+
+| Feature | Traditional AMM | Traditional CLOB | Deriverse |
+|---------|-----------------|------------------|-----------|
+| Liquidity Type | Passive only | Active only | Both |
+| Spread | Variable | Depends on MM | Zero on majors |
+| IL Protection | No | N/A | Yes |
+| Perp Funding | Off-chain | Off-chain | On-chain |
+| Oracles | Required | Often required | Oracle-less |
+| Execution | On-chain | Often off-chain | Fully on-chain |
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Experience DLS with zero-spread spot trading
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Trade perpetuals on the OPE
+  </Card>
+  <Card title="Liquidity Pools" icon="droplet" href="/trading/liquidity-pools">
+    Provide liquidity and earn with IL protection
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Start trading in minutes
+  </Card>
+</CardGroup>

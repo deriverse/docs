@@ -1,0 +1,243 @@
+---
+title: "Liquidity Pools"
+description: "Provide liquidity to Deriverse pools and earn trading fees through LP tokens"
+---
+
+Deriverse's Dual Liquidity Spot (DLS) system combines AMM liquidity pools with an orderbook. By providing liquidity, you earn a share of trading fees while benefiting from impermanent loss protection.
+
+## Understanding Liquidity Pools
+
+When you provide liquidity to a pool, you:
+
+1. Deposit tokens (e.g., SOL and USDC) into the pool
+2. Receive **LP tokens** representing your share of the pool
+3. Earn a portion of trading fees proportional to your share
+4. Can withdraw your liquidity at any time by selling LP tokens
+
+<Info>
+LP tokens are **not** transferable to other wallets. They represent your specific position in the pool.
+</Info>
+
+## Viewing Available Pools
+
+<Steps>
+  <Step title="Navigate to Liquidity">
+    Click on the **Liquidity** tab in the main navigation.
+  </Step>
+  
+  <Step title="View Pools Tab">
+    The **Pools** tab displays all available liquidity pools with key metrics.
+  </Step>
+</Steps>
+
+### Pool Metrics
+
+Each pool row displays:
+
+| Column | Description |
+|--------|-------------|
+| **Instrument** | Trading pair (e.g., SOL/USDC) |
+| **Pool Token Supply** | Total LP tokens in circulation for this pool |
+| **Liquidity (USDC)** | Total value locked in the pool |
+| **Position (LP Tokens)** | Your LP token balance (if any) |
+| **LP Evaluation (USDC)** | Current value of your position |
+| **Action** | Buy or Sell LP tokens |
+
+The **Total Liquidity (USDC)** at the top of the page shows the combined value across all pools.
+
+## Providing Liquidity (Buying LP Tokens)
+
+To add liquidity to a pool, you purchase LP tokens using both tokens in the pair.
+
+<Steps>
+  <Step title="Select a Pool">
+    On the **Pools** tab, locate the pool you want to provide liquidity to (e.g., SOL/USDC).
+  </Step>
+  
+  <Step title="Click Buy">
+    Click the **Buy** button in the Action column for your chosen pool.
+    
+    The **Buy LP Token** modal opens.
+  </Step>
+  
+  <Step title="Enter Amount">
+    Enter the number of LP tokens you want to purchase.
+    
+    The **"You will spend"** section shows the required amounts:
+    - Amount of the base token (e.g., SOL)
+    - Amount of USDC
+    
+    <Note>
+    You must have sufficient balance of **both** tokens in your wallet to complete the purchase.
+    </Note>
+  </Step>
+  
+  <Step title="Confirm Purchase">
+    Click **Buy LP Token** and approve the transaction in your wallet.
+    
+    <Check>
+    After confirmation:
+    - Your wallet balances decrease by the spent amounts
+    - Your LP position appears in the Opened Positions tab
+    - Pool Token Supply and Liquidity increase accordingly
+    </Check>
+  </Step>
+</Steps>
+
+<Tip>
+Start with smaller positions to understand how pool dynamics work before committing significant capital.
+</Tip>
+
+## Viewing Your Positions
+
+### Opened Positions Tab
+
+Click the **Opened Positions** tab to see all your active LP positions.
+
+Each position shows:
+- **Instrument**: The pool (e.g., SOL/USDC)
+- **Pool Token Supply**: Total LP tokens in the pool
+- **Liquidity (USDC)**: Total pool value
+- **Position (LP Tokens)**: Your LP token balance
+- **LP Evaluation (USDC)**: Current value of your position
+- **Action**: Sell button to exit the position
+
+<Info>
+If you have no LP positions, the tab displays "No opened positions" with an empty state message.
+</Info>
+
+## Removing Liquidity (Selling LP Tokens)
+
+When you want to exit a position, you sell your LP tokens back to the pool.
+
+<Tabs>
+  <Tab title="Full Exit">
+    <Steps>
+      <Step title="Go to Opened Positions">
+        Navigate to **Liquidity → Opened Positions** and find your position.
+      </Step>
+      
+      <Step title="Click Sell">
+        Click the **Sell** button in the Action column.
+      </Step>
+      
+      <Step title="Set Amount to 100%">
+        In the **Sell LP Token** modal, set the amount to **100%** using the slider or shortcut button.
+        
+        Verify that "Available LP Tokens" matches your full position.
+      </Step>
+      
+      <Step title="Review Output">
+        Check the **"You will receive"** section showing:
+        - Amount of base token you'll receive
+        - Amount of USDC you'll receive
+      </Step>
+      
+      <Step title="Confirm Sale">
+        Click **Sell LP Token** and approve the transaction.
+        
+        <Check>
+        Your position is removed from Opened Positions. The pool's Token Supply and Liquidity decrease. Your wallet receives the withdrawn tokens.
+        </Check>
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Partial Exit">
+    <Steps>
+      <Step title="Go to Opened Positions">
+        Find your position on the **Opened Positions** tab.
+      </Step>
+      
+      <Step title="Click Sell">
+        Click the **Sell** button for your position.
+      </Step>
+      
+      <Step title="Set Partial Amount">
+        Use the slider or enter a specific amount less than 100%.
+        
+        For example, sell 50% of your LP tokens to reduce exposure while maintaining some position.
+      </Step>
+      
+      <Step title="Confirm">
+        Review the amounts you'll receive and confirm the transaction.
+        
+        <Check>
+        Your LP position decreases but remains active. You receive a proportional share of the underlying tokens.
+        </Check>
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Pool Dynamics
+
+### How Prices Affect LP Value
+
+Your LP position value changes based on:
+
+1. **Trading fees**: Every trade in the pool generates fees, increasing LP value
+2. **Price movements**: Changes in the relative price of paired tokens affect pool composition
+3. **Pool utilization**: Higher trading volume means more fees earned
+
+### Pool Token Supply Changes
+
+| Action | Effect on Pool Token Supply | Effect on Liquidity |
+|--------|----------------------------|---------------------|
+| Buy LP | Increases | Increases |
+| Sell LP | Decreases | Decreases |
+| Trade | No change | No change (fees accumulate) |
+
+<Warning>
+While Deriverse's DLS design provides impermanent loss protection, providing liquidity still carries risk. Pool value can decrease if market conditions are extreme.
+</Warning>
+
+## Supported Pools
+
+Deriverse supports liquidity pools for multiple trading pairs:
+
+- **SOL/USDC** - Primary Solana liquidity
+- **xBTC/USDC** - Wrapped Bitcoin
+- **wETH/USDC** - Wrapped Ethereum
+- Additional token pairs as they're listed
+
+<Info>
+Each pool operates independently. Your position in SOL/USDC is separate from any position in other pools.
+</Info>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Diversify Across Pools">
+    Consider spreading liquidity across multiple pools to reduce risk from any single asset's price movement.
+  </Accordion>
+  
+  <Accordion title="Monitor Your Positions">
+    Check the **Opened Positions** tab regularly to track LP Evaluation and ensure your positions align with your strategy.
+  </Accordion>
+  
+  <Accordion title="Understand the Tokens">
+    Only provide liquidity for token pairs you understand. Research the underlying assets before committing capital.
+  </Accordion>
+  
+  <Accordion title="Consider Market Conditions">
+    High volatility periods may affect pool composition. Consider reducing positions before major market events.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Trade on the spot market using pool liquidity
+  </Card>
+  <Card title="Key Concepts" icon="book" href="/reference/concepts">
+    Learn about Dual Liquidity Spot (DLS)
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    View all your assets and positions
+  </Card>
+  <Card title="Vault Mode" icon="lock" href="/account/vault-mode">
+    Advanced account management features
+  </Card>
+</CardGroup>

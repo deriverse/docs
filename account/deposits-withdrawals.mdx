@@ -1,0 +1,282 @@
+---
+title: "Deposits & Withdrawals"
+description: "Fund your Deriverse account and withdraw your assets"
+---
+
+To trade on Deriverse, you need to deposit funds from your wallet into your trading account. This guide covers how to deposit, withdraw, and manage your funds.
+
+## Understanding Account Types
+
+Deriverse uses separate balances for different trading activities:
+
+| Account | Purpose | Funding Source |
+|---------|---------|----------------|
+| **Wallet** | Your Solana wallet balance | External transfers |
+| **Spot Account** | Spot trading and LP positions | Deposits from wallet |
+| **Perp Account** | Perpetual trading | Transfer from Spot |
+
+<Info>
+Your first deposit activates your account and assigns you a unique **Client ID**, visible in the footer bar.
+</Info>
+
+## Depositing Funds
+
+### From Wallet to Spot Account
+
+<Steps>
+  <Step title="Connect Your Wallet">
+    Ensure your wallet is connected. You should see your wallet address in the top toolbar.
+  </Step>
+  
+  <Step title="Open Deposit Modal">
+    Click the **Deposit** button in the account panel.
+    
+    The deposit modal opens showing your available wallet balance.
+  </Step>
+  
+  <Step title="Select Amount">
+    Choose how much to deposit:
+    - Click the **percentage buttons** (25%, 50%, 75%, 100%) for quick selection
+    - Or enter a **custom amount** in the input field
+    
+    <Note>
+    Leave some SOL in your wallet for transaction fees (approximately 0.01 SOL per transaction).
+    </Note>
+  </Step>
+  
+  <Step title="Confirm Deposit">
+    Click **Deposit SOL** (or the relevant token button).
+    
+    Your wallet popup opens requesting transaction approval.
+  </Step>
+  
+  <Step title="Approve Transaction">
+    Click **Approve** or **Confirm** in your wallet.
+    
+    <Check>
+    After confirmation:
+    - A success notification appears in the bottom-left corner
+    - Your account balance updates immediately
+    - Your wallet balance decreases by the deposited amount
+    </Check>
+  </Step>
+</Steps>
+
+### First Deposit - Account Activation
+
+Your first successful deposit:
+1. Activates your Deriverse account
+2. Assigns you a unique **Client ID**
+3. Enables full trading functionality
+
+<Tip>
+After depositing, check the footer bar at the bottom of the page - your Client ID now appears next to other account info.
+</Tip>
+
+## Supported Deposit Tokens
+
+You can deposit the following tokens:
+
+| Token | Description |
+|-------|-------------|
+| **SOL** | Native Solana token |
+| **USDC** | USD Coin stablecoin |
+| **xBTC** | Wrapped Bitcoin |
+| **wETH** | Wrapped Ethereum |
+
+<Info>
+Additional tokens may be added as new markets are listed. Check the deposit modal for the current list of supported tokens.
+</Info>
+
+## Withdrawing Funds
+
+### From Spot Account to Wallet
+
+<Steps>
+  <Step title="Open Withdraw Modal">
+    Click the **Withdraw** button in the account panel.
+    
+    The withdraw modal opens showing your available account balance.
+  </Step>
+  
+  <Step title="Select Token">
+    Choose which token you want to withdraw.
+  </Step>
+  
+  <Step title="Enter Amount">
+    Use the percentage buttons or enter a custom amount.
+    
+    <Warning>
+    You can only withdraw funds that aren't locked in open orders. The **Withdrawable** balance shows the maximum available amount.
+    </Warning>
+  </Step>
+  
+  <Step title="Confirm Withdrawal">
+    Click **Withdraw** and approve the transaction in your wallet.
+    
+    <Check>
+    After confirmation:
+    - Your account balance decreases
+    - Your wallet balance increases
+    - The transaction appears in your history
+    </Check>
+  </Step>
+</Steps>
+
+## Transferring Between Accounts
+
+### Transfer to Perp Account
+
+To trade perpetuals, transfer funds from your Spot account to your Perp account.
+
+<Steps>
+  <Step title="Navigate to Perp">
+    Go to the **Perp** trading page.
+  </Step>
+  
+  <Step title="Click Transfer to Perp">
+    In the Perp Account panel, click **Transfer to Perp**.
+  </Step>
+  
+  <Step title="Enter Amount">
+    Enter the USDC amount you want to transfer for perp trading.
+  </Step>
+  
+  <Step title="Confirm">
+    Click **Transfer to Perp** and approve the transaction.
+    
+    <Check>
+    Your Perp balance updates with the transferred amount.
+    </Check>
+  </Step>
+</Steps>
+
+### Transfer from Perp Account
+
+To move funds back to your Spot account:
+
+<Steps>
+  <Step title="Click Transfer from Perp">
+    In the Perp Account panel, click **Transfer from Perp**.
+  </Step>
+  
+  <Step title="Enter Amount">
+    Enter the amount to transfer back.
+    
+    <Warning>
+    You can only transfer funds not being used as margin for open positions.
+    </Warning>
+  </Step>
+  
+  <Step title="Confirm">
+    Approve the transaction in your wallet.
+  </Step>
+</Steps>
+
+## Viewing Your Balances
+
+### Balances Tab
+
+The **Balances** tab in the account panel shows:
+
+| Column | Description |
+|--------|-------------|
+| **Token** | Token symbol and name |
+| **Wallet Balance** | Amount in your connected wallet |
+| **Account Balance** | Amount deposited in Deriverse |
+| **In Orders** | Amount locked in open orders |
+| **Withdrawable** | Amount available for withdrawal |
+
+### Footer Bar
+
+The footer bar at the bottom of the page shows:
+- Build version
+- Cluster time (UTC)
+- Connection status (green = connected)
+- SOL balance
+- Client ID (after first deposit)
+
+## Transaction Fees
+
+Each transaction on Deriverse requires a small SOL fee for Solana network processing:
+
+| Action | Estimated Fee |
+|--------|---------------|
+| Deposit | ~0.000005 SOL |
+| Withdraw | ~0.000005 SOL |
+| Transfer | ~0.000005 SOL |
+
+<Tip>
+Keep at least 0.05 SOL in your wallet to cover multiple transactions without running out of gas.
+</Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Deposit transaction failed">
+    Common causes:
+    - **Insufficient SOL for fees**: Ensure you have enough SOL for the network fee
+    - **Network congestion**: Try again in a few moments
+    - **Wallet locked**: Unlock your wallet and try again
+    
+    Check the transaction in your wallet's activity log for specific error messages.
+  </Accordion>
+  
+  <Accordion title="Withdrawal shows 'Insufficient Balance'">
+    Your withdrawable balance may be less than your total balance if:
+    - Funds are locked in open orders
+    - Funds are being used as margin in perp positions
+    
+    Cancel open orders or close positions to free up funds.
+  </Accordion>
+  
+  <Accordion title="Balance not updating after transaction">
+    - Wait a few seconds for the blockchain to confirm
+    - Refresh the page if the balance doesn't update
+    - Check your wallet's transaction history to confirm completion
+  </Accordion>
+  
+  <Accordion title="Can't transfer to Perp">
+    Ensure you have:
+    - A Perp Account (purchase required before trading)
+    - USDC in your Spot account
+    - Sufficient SOL for the transaction fee
+  </Accordion>
+</AccordionGroup>
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Keep SOL for Fees" icon="gas-pump">
+    Always maintain a small SOL balance for transaction fees. Running out of SOL can prevent withdrawals.
+  </Card>
+  
+  <Card title="Start Small" icon="seedling">
+    When first using Deriverse, start with smaller deposits to understand the platform before committing larger amounts.
+  </Card>
+  
+  <Card title="Verify Addresses" icon="check-double">
+    When withdrawing to external addresses (if supported), always double-check the destination address.
+  </Card>
+  
+  <Card title="Monitor Locked Funds" icon="lock">
+    Keep track of funds locked in orders. Cancel unused orders to free up capital.
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Make your first trade after depositing
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Trade on the spot market
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Trade perpetuals with your Perp account
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    View all your balances and positions
+  </Card>
+</CardGroup>

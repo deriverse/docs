@@ -1,0 +1,241 @@
+---
+title: "Portfolio"
+description: "View and manage all your assets, positions, and trading activity on Deriverse"
+---
+
+The Portfolio page provides a comprehensive view of all your assets across Deriverse, including wallet balances, trading account funds, LP positions, and perpetual positions.
+
+## Accessing Portfolio
+
+Click **Portfolio** in the main navigation menu to view your complete asset overview.
+
+<Info>
+The Portfolio page is accessible even without a connected wallet, but balances will show as dashes (-) until you connect and have activity on the platform.
+</Info>
+
+## Portfolio Overview
+
+The Portfolio page is organized into two main sections:
+
+<CardGroup cols={2}>
+  <Card title="Base Assets" icon="coins">
+    Your core token holdings (USDC and other base currencies)
+  </Card>
+  <Card title="Instruments Assets" icon="chart-mixed">
+    Your positions in specific trading pairs (Spot and Perp)
+  </Card>
+</CardGroup>
+
+## Base Assets
+
+The Base Assets section shows your holdings in fundamental tokens like USDC.
+
+### Column Definitions
+
+| Column | Description |
+|--------|-------------|
+| **Wallet** | Balance in your connected Solana wallet |
+| **Account** | Balance deposited in your Deriverse trading account |
+| **In Orders** | Amount locked in open orders |
+| **Temp Funds** | Amount locked in pending operations |
+| **Withdrawable** | Amount available for withdrawal |
+
+### Understanding Your Balance
+
+Your total holdings for any base asset equals:
+
+```
+Total = Wallet + Account + Temp Funds
+```
+
+Your **Withdrawable** balance is calculated as:
+
+```
+Withdrawable = Account - In Orders - Temp Funds
+```
+
+<Warning>
+The Withdrawable amount may be less than your Account balance if you have open orders or pending operations.
+</Warning>
+
+### Empty State (New Users)
+
+If you haven't made any deposits or trades, all values display as dashes (-):
+- Wallet = -
+- Account = -
+- In Orders = -
+- Withdrawable = -
+- Temp Funds = -
+
+After your first deposit, these values update to reflect your actual balances.
+
+### Currency Overview
+
+Click on any base asset row (e.g., USDC) to open the **Currency Overview** panel:
+
+- Displays detailed breakdown of the selected asset
+- Values match the main Base Assets table
+- Provides quick access to Deposit/Withdraw actions
+
+## Instruments Assets
+
+The Instruments Assets section shows your positions in specific trading pairs, with separate tabs for Spot and Perp markets.
+
+### Spot Tab
+
+The Spot tab displays your holdings for each spot trading pair:
+
+| Column | Description |
+|--------|-------------|
+| **Wallet (Asset)** | Token balance in your wallet |
+| **Account (Asset)** | Token balance in trading account |
+| **In Orders** | Amount locked in open spot orders |
+| **Temp Funds** | Amount in pending operations |
+| **Withdrawable (Asset)** | Available for withdrawal |
+| **LP Tokens** | Your liquidity pool token balance |
+| **LP Evaluation (USDC)** | Current value of your LP position |
+
+<Tip>
+If you've provided liquidity to a pool, the LP Tokens and LP Evaluation columns show your stake and its current value.
+</Tip>
+
+### Perp Tab
+
+The Perp tab displays your perpetual trading positions:
+
+| Column | Description |
+|--------|-------------|
+| **Position** | Your current position size (positive = long, negative = short) |
+| **Average Price** | Your average entry price |
+| **Liquidation Price** | Price at which position would be liquidated |
+| **Health** | Position health indicator |
+| **Withdrawable** | Available margin for withdrawal |
+| **Leverage** | Current effective leverage |
+
+### Switching Between Tabs
+
+<Steps>
+  <Step title="View Spot Positions">
+    Click the **Spot** tab to see all spot trading pair data.
+  </Step>
+  
+  <Step title="View Perp Positions">
+    Click the **Perp** tab to see perpetual position data.
+    
+    <Check>
+    Tab switching updates the table immediately without reloading the page.
+    </Check>
+  </Step>
+</Steps>
+
+<Note>
+Data in each tab is specific to that instrument type. Spot data never mixes with Perp data.
+</Note>
+
+## Balance Verification
+
+You can verify your Portfolio balances against on-chain data:
+
+<Steps>
+  <Step title="Note Portfolio Values">
+    On the Base Assets block, record the Wallet + Account + Temp Funds values.
+  </Step>
+  
+  <Step title="Check On-Chain">
+    Use your wallet extension or a blockchain explorer to verify your total on-chain balance.
+  </Step>
+  
+  <Step title="Compare">
+    The sum of Portfolio values should match your on-chain holdings (within rounding precision).
+  </Step>
+</Steps>
+
+## Position Updates After Trading
+
+Your Portfolio updates in real-time as you trade. After completing a trade:
+
+1. **Balances** reflect the new token holdings
+2. **In Orders** adjusts based on open/closed orders
+3. **LP Positions** update when providing or removing liquidity
+4. **Perp Positions** show current size and PnL
+
+<Tip>
+If values seem outdated, refresh the page or wait a few seconds for the latest blockchain data to sync.
+</Tip>
+
+## Quick Actions from Portfolio
+
+From the Portfolio page, you can quickly access:
+
+<CardGroup cols={2}>
+  <Card title="Deposit" icon="arrow-down">
+    Add funds to your trading account
+  </Card>
+  <Card title="Withdraw" icon="arrow-up">
+    Move funds back to your wallet
+  </Card>
+  <Card title="Trade" icon="arrow-right-arrow-left">
+    Navigate to Spot or Perp trading
+  </Card>
+  <Card title="Liquidity" icon="droplet">
+    Manage your LP positions
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Balances show as dashes">
+    This means either:
+    - Your wallet isn't connected
+    - You haven't made any deposits yet
+    - You're a new user with no platform activity
+    
+    Connect your wallet and make a deposit to see real balances.
+  </Accordion>
+  
+  <Accordion title="Values don't match my wallet">
+    Ensure you're comparing:
+    - Wallet balance = what's in your Solana wallet
+    - Account balance = what's deposited in Deriverse
+    
+    Also check for:
+    - Pending transactions that haven't confirmed
+    - Funds locked in open orders
+  </Accordion>
+  
+  <Accordion title="Withdrawable is less than expected">
+    Your Withdrawable balance excludes:
+    - Funds locked in open orders
+    - Funds in Temp Funds (pending operations)
+    - Margin used for perp positions
+    
+    Cancel orders or close positions to free up funds.
+  </Accordion>
+  
+  <Accordion title="LP Evaluation seems wrong">
+    LP values change based on:
+    - Pool price movements
+    - Trading fees accumulated
+    - Overall pool liquidity changes
+    
+    The value shown is the current market value of your LP position.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Deposits & Withdrawals" icon="money-bill-transfer" href="/account/deposits-withdrawals">
+    Move funds in and out of your account
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Trade on the spot market
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Manage leveraged positions
+  </Card>
+  <Card title="Liquidity Pools" icon="droplet" href="/trading/liquidity-pools">
+    Provide liquidity and earn fees
+  </Card>
+</CardGroup>

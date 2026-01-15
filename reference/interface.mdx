@@ -1,0 +1,364 @@
+---
+title: "Interface Guide"
+description: "Navigate the Deriverse trading interface - charts, orderbook, and trading controls"
+---
+
+This guide explains the key components of the Deriverse trading interface to help you navigate and trade effectively.
+
+## Page Layout Overview
+
+The trading interface is organized into functional areas:
+
+```mermaid
+flowchart TB
+    subgraph Header [Header Bar]
+        Logo[Logo]
+        Nav[Navigation Tabs]
+        Wallet[Wallet Button]
+    end
+    
+    subgraph Main [Main Content]
+        Chart[Price Chart]
+        Order[Order Panel]
+        Book[Orderbook]
+        Trades[Recent Trades]
+    end
+    
+    subgraph Bottom [Bottom Section]
+        OpenOrders[Open Orders]
+        History[Trade History]
+        Account[Account Info]
+    end
+    
+    subgraph Footer [Footer Bar]
+        Build[Build Version]
+        Time[Cluster Time]
+        Status[Connection Status]
+        Balance[SOL Balance]
+        ClientID[Client ID]
+    end
+```
+
+## Navigation Bar
+
+The top navigation provides access to all platform sections:
+
+| Tab | Description |
+|-----|-------------|
+| **Spot** | Spot trading with the DLS engine |
+| **Perp** | Perpetual swaps trading |
+| **Liquidity** | LP pool management |
+| **Portfolio** | Asset overview and balances |
+
+The right side displays:
+- **RPC Status**: Current RPC provider connection
+- **Wallet Button**: Connect/disconnect and view address
+
+## Price Chart
+
+The chart displays real-time price data for the selected trading pair.
+
+### Chart Modes
+
+Switch between chart modes using the tabs above the chart:
+
+<Tabs>
+  <Tab title="Spot Chart">
+    **Candlestick Chart**
+    
+    Displays price history with OHLC (Open, High, Low, Close) candles.
+    
+    Features:
+    - Candlestick visualization
+    - Volume bars
+    - Last price dashed line
+    - Crosshair for precise values
+  </Tab>
+  
+  <Tab title="Depth Chart">
+    **Orderbook Depth Visualization**
+    
+    Shows cumulative bid/ask volumes across price levels.
+    
+    Features:
+    - Green area: Cumulative buy orders (bids)
+    - Red area: Cumulative sell orders (asks)
+    - Mid-price indicator
+    - Your orders highlighted at price levels
+  </Tab>
+  
+  <Tab title="Details">
+    **Market Information**
+    
+    Displays key metrics and statistics:
+    - 24h volume
+    - Price change
+    - High/Low prices
+    - Market stats
+  </Tab>
+</Tabs>
+
+### Timeframe Selection
+
+Choose your preferred chart timeframe from the duration selector:
+
+| Timeframe | Best For |
+|-----------|----------|
+| **1m** | Scalping, very short-term trading |
+| **5m** | Short-term trading |
+| **15m** | Intraday trading |
+| **1h** | Swing trading |
+| **4h** | Multi-day positions |
+| **1D** | Long-term trend analysis |
+
+<Tip>
+The chart updates in real-time. When a trade occurs, the last candle updates immediately without requiring a page refresh.
+</Tip>
+
+### Real-Time Updates
+
+The chart responds to live market data:
+
+1. **Last Price Line**: A dashed line showing the most recent trade price
+2. **Live Candle**: The current candle updates as new trades occur
+3. **Price Label**: Shows the exact last traded price
+
+When a new trade executes:
+- The last price line moves to the new price
+- The current candle body/wicks adjust accordingly
+- No manual refresh required
+
+### Candle Behavior
+
+At timeframe boundaries (e.g., each new minute for 1m charts):
+- The current candle closes and becomes finalized
+- A new candle opens for the next period
+- Trades update only the new candle
+
+## Orderbook
+
+The orderbook shows live buy and sell orders for the selected instrument.
+
+### Structure
+
+| Section | Description |
+|---------|-------------|
+| **Ask Side (Red)** | Sell orders - prices traders are asking to sell |
+| **Bid Side (Green)** | Buy orders - prices traders are willing to pay |
+| **Spread** | Gap between best ask and best bid |
+
+### Reading the Orderbook
+
+Each row displays:
+- **Price**: The limit price for orders at this level
+- **Size**: Total quantity at this price
+- **Total**: Cumulative size up to this level
+
+<Info>
+Your own orders appear highlighted (yellow for bids, rose for asks) so you can easily identify them.
+</Info>
+
+### Orderbook Interaction
+
+Click on an orderbook row to:
+- Auto-fill the order form with that price
+- Quickly set your limit price
+
+## Order Panel
+
+The order panel is where you create and submit trades.
+
+### Components
+
+<AccordionGroup>
+  <Accordion title="Side Selector">
+    Toggle between **Buy** and **Sell**:
+    - Buy: Highlighted in green
+    - Sell: Highlighted in red
+  </Accordion>
+  
+  <Accordion title="Order Type">
+    Choose between:
+    - **Market**: Execute immediately at best price
+    - **Limit**: Set a specific price
+  </Accordion>
+  
+  <Accordion title="Price Input (Limit Orders)">
+    Enter your desired price per unit.
+  </Accordion>
+  
+  <Accordion title="Quantity Input">
+    Enter the amount to trade. Use percentage buttons for quick selection.
+  </Accordion>
+  
+  <Accordion title="Total (Limit Orders)">
+    Auto-calculated as Price × Quantity.
+  </Accordion>
+  
+  <Accordion title="IOC Checkbox">
+    Enable Immediate-or-Cancel for limit orders that shouldn't rest in the orderbook.
+  </Accordion>
+  
+  <Accordion title="Estimation">
+    Shows expected execution details:
+    - Filled amount
+    - Average price
+    - Fees
+    - Price impact
+  </Accordion>
+</AccordionGroup>
+
+### Order Confirmation
+
+If **Show confirmation** is enabled:
+1. Clicking Buy/Sell opens a confirmation modal
+2. Review all order details
+3. Click **Confirm** to proceed or **Cancel** to abort
+
+## Recent Trades
+
+The Recent Trades panel shows the latest executed trades for the current instrument.
+
+| Column | Description |
+|--------|-------------|
+| **Price** | Execution price |
+| **Size** | Trade quantity |
+| **Time** | When the trade occurred |
+
+Trades are color-coded:
+- **Green**: Buy trades (price went up)
+- **Red**: Sell trades (price went down)
+
+## Open Orders
+
+View and manage your active limit orders.
+
+### Displayed Information
+
+| Column | Description |
+|--------|-------------|
+| **Pair** | Trading pair |
+| **Side** | Buy or Sell |
+| **Type** | Order type (Limit) |
+| **Price** | Limit price |
+| **Amount** | Original quantity |
+| **Filled** | Amount already executed |
+| **Remaining** | Amount still open |
+
+### Actions
+
+- **Cancel (X)**: Click to cancel an individual order
+- Orders update in real-time as they fill
+
+## Trade History
+
+View your past executed trades.
+
+| Column | Description |
+|--------|-------------|
+| **Pair** | Trading pair |
+| **Side** | Taker Buy, Taker Sell, Maker Buy, Maker Sell |
+| **Filled Qty** | Amount traded |
+| **Avg Price** | Execution price |
+| **Fees** | Trading fee charged |
+| **Time** | Execution timestamp |
+
+Click on any trade to view the detailed transaction or navigate to the blockchain explorer.
+
+## Account Panel
+
+### Spot Account
+
+Displays:
+- Token balances
+- Deposit/Withdraw buttons
+- Available funds
+
+### Perp Account
+
+Displays:
+- Position size and direction
+- Entry price
+- Unrealized PnL
+- Margin and liquidation info
+- Transfer buttons
+
+## Footer Bar
+
+The footer provides essential status information:
+
+| Item | Description |
+|------|-------------|
+| **Build Version** | Current platform version |
+| **Cluster Time** | UTC time from the Solana cluster |
+| **Connection Status** | Green = connected |
+| **SOL Balance** | Your wallet SOL balance |
+| **Client ID** | Your unique account ID (after first deposit) |
+
+## Keyboard Shortcuts
+
+<Note>
+Keyboard shortcuts may vary. Check the platform for the latest supported shortcuts.
+</Note>
+
+Common interactions:
+- Click orderbook row: Fill price in order form
+- Scroll chart: Zoom in/out on time axis
+- Drag chart: Pan through historical data
+
+## Responsive Design
+
+The interface adapts to different screen sizes:
+- Desktop: Full layout with all panels visible
+- Tablet: Adjusted spacing with all functionality
+- Mobile: Stacked layout with accessible controls
+
+<Tip>
+For the best trading experience, use a desktop browser with a large screen to view all panels simultaneously.
+</Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Chart not loading">
+    - Check your internet connection
+    - Refresh the page
+    - Verify the RPC connection status in the header
+    - Try switching to a different RPC provider
+  </Accordion>
+  
+  <Accordion title="Orderbook appears empty">
+    - The market may have low liquidity
+    - Try refreshing the page
+    - Check if you're on the correct trading pair
+  </Accordion>
+  
+  <Accordion title="Orders not appearing">
+    - Wait a few seconds for the blockchain to confirm
+    - Check the Open Orders tab
+    - Verify the transaction confirmed in your wallet
+  </Accordion>
+  
+  <Accordion title="Screen flickering or visual glitches">
+    - Clear browser cache
+    - Disable browser extensions that might interfere
+    - Try a different browser
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Start trading with this interface
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Learn spot trading workflows
+  </Card>
+  <Card title="Order Types" icon="list-check" href="/trading/order-types">
+    Master all order types
+  </Card>
+  <Card title="RPC Settings" icon="server" href="/reference/rpc-settings">
+    Configure your RPC connection
+  </Card>
+</CardGroup>

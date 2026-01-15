@@ -1,97 +1,72 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Welcome to Deriverse"
+description: "The next-generation Solana trading protocol for spot, perpetuals, and options"
 ---
 
-## Setting up
+## What is Deriverse?
 
-Get your documentation site up and running in minutes.
+Deriverse is a next-generation trading protocol built on Solana, offering a unified platform for spot trading, perpetual swaps, and options. Trade any asset with superior execution, deep liquidity, and complete on-chain transparency.
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
+<CardGroup cols={3}>
+  <Card title="Dual Liquidity Spot" icon="arrows-rotate">
+    AMM + orderbook hybrid for zero spread trading and LP protection
+  </Card>
+  <Card title="On-Chain Perpetuals" icon="chart-line">
+    Fully transparent perpetual swaps with no oracles or keepers
+  </Card>
+  <Card title="Per Strike Orderbook" icon="layer-group">
+    Deep options liquidity with cross-strike execution
+  </Card>
+</CardGroup>
+
+## Why Deriverse?
+
+<AccordionGroup>
+  <Accordion title="Superior Execution" icon="bolt">
+    Our Dual Liquidity Spot (DLS) engine combines automated market maker (AMM) liquidity with a central limit orderbook (CLOB), ensuring:
+    - **Zero bid-ask spread** for takers on blue-chip pairs
+    - **Protection against impermanent loss** for liquidity providers
+    - **Best price execution** through intelligent order routing
+  </Accordion>
+  
+  <Accordion title="Fully On-Chain" icon="link">
+    Every component runs on Solana with complete transparency:
+    - No admin controls or off-chain components
+    - Deterministic execution without keeper networks
+    - Real-time funding calculations and liquidations
+  </Accordion>
+  
+  <Accordion title="Unified Trading" icon="layer-group">
+    One platform for all your trading needs:
+    - Spot markets with permissionless asset listing
+    - Perpetual swaps with up to 20x leverage
+    - Options trading with the Per Strike Orderbook (coming soon)
+  </Accordion>
+</AccordionGroup>
+
+## Get Started
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Connect your wallet and make your first trade in minutes
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Learn how to trade on the spot market with market and limit orders
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Open leveraged positions with perpetual swaps
+  </Card>
+  <Card title="Liquidity Pools" icon="droplet" href="/trading/liquidity-pools">
+    Provide liquidity and earn trading fees
+  </Card>
+</CardGroup>
+
+## Core Concepts
+
+<Card title="Key Concepts" icon="book" href="/reference/concepts">
+  Understand the technology behind Deriverse: DLS, OPE, and PSO explained
 </Card>
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+Deriverse is currently in **Mainnet Alpha**. Features are being actively developed and improved based on community feedback.
+</Note>

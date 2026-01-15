@@ -1,0 +1,265 @@
+---
+title: "Vault Mode"
+description: "Advanced account security with multi-signature controls and trading restrictions"
+---
+
+Vault Mode is an advanced security feature that adds an extra layer of protection to your Deriverse account. When activated, certain actions require approval from a designated Vault Authority, providing institutional-grade security for your assets.
+
+<Warning>
+Vault Mode is an advanced feature designed for users who need additional security controls. Make sure you understand all the implications before activating.
+</Warning>
+
+## What is Vault Mode?
+
+Vault Mode transforms your standard Deriverse account into a protected vault with:
+
+- **Two-party authorization** for withdrawals
+- **Trading restrictions** based on an instrument whitelist
+- **Separation of duties** between account owner and vault authority
+
+This is ideal for:
+- Institutional traders requiring compliance controls
+- Users wanting additional security against unauthorized withdrawals
+- Accounts with significant assets that need oversight
+
+## Roles and Permissions
+
+Vault Mode involves two distinct roles:
+
+### Account Owner
+
+The original wallet that owns the Deriverse account.
+
+| Permission | Owner Can |
+|------------|-----------|
+| Activate Vault Mode | Yes |
+| Deactivate Vault Mode | Yes |
+| Create Withdrawal Requests | Yes |
+| Cancel Pending Withdrawals | Yes |
+| Trade (when enabled) | Yes |
+| Approve Requests | No |
+
+### Vault Authority
+
+A separate wallet designated to approve certain actions.
+
+| Permission | Vault Authority Can |
+|------------|---------------------|
+| Approve Activation | Yes |
+| Approve Withdrawals | Yes |
+| Update Trading Whitelist | Yes |
+| Trade on Owner's Account | No |
+| Initiate Withdrawals | No |
+| Deactivate Vault Mode | No |
+
+<Info>
+A single Vault Authority wallet can be assigned to multiple Owner accounts, making it suitable for managing multiple vaults.
+</Info>
+
+## Activating Vault Mode
+
+<Steps>
+  <Step title="Initiate Activation">
+    As the Account Owner, navigate to account settings and select **Activate Vault Mode**.
+  </Step>
+  
+  <Step title="Enter Vault Authority Address">
+    Enter the Solana wallet address that will serve as your Vault Authority.
+    
+    <Warning>
+    The Vault Authority address **cannot** be the same as your Owner wallet address.
+    </Warning>
+  </Step>
+  
+  <Step title="Submit Activation Request">
+    Confirm the transaction in your wallet to submit the activation request.
+    
+    The request is now pending Vault Authority approval.
+  </Step>
+  
+  <Step title="Vault Authority Approval">
+    The designated Vault Authority connects their wallet and sees the pending activation request.
+    
+    They approve the request to complete activation.
+    
+    <Check>
+    Vault Mode is now active on your account.
+    </Check>
+  </Step>
+</Steps>
+
+### Cancelling a Pending Activation
+
+If you change your mind before the Vault Authority approves:
+
+1. As the Owner, navigate to pending requests
+2. Click **Cancel** on the activation request
+3. Confirm the cancellation in your wallet
+
+The pending request is removed, and the Vault Authority will no longer see it.
+
+## How Vault Mode Works
+
+Once activated, your account operates with additional security controls.
+
+### Trading Restrictions
+
+Trading is controlled by an **instrument whitelist**:
+
+- Only instruments marked as **allowed** (✓) can be traded
+- Instruments marked as **blocked** (✗) cannot be traded
+- The Vault Authority manages the whitelist
+
+<Note>
+Spot trading for blocked instruments is prevented. You cannot place orders on pairs not in the whitelist.
+</Note>
+
+### Whitelist Management
+
+The Vault Authority can update which instruments are tradeable:
+
+1. Vault Authority connects their wallet
+2. Navigates to the Owner's vault settings
+3. Enables or disables trading for specific instruments
+4. Changes apply immediately after confirmation
+
+### Withdrawal Process
+
+Withdrawals require Vault Authority approval:
+
+<Steps>
+  <Step title="Owner Creates Request">
+    The Account Owner initiates a withdrawal request specifying the amount and asset.
+  </Step>
+  
+  <Step title="Request Pending">
+    The withdrawal enters a pending state, waiting for Vault Authority approval.
+  </Step>
+  
+  <Step title="Vault Authority Reviews">
+    The Vault Authority sees the pending withdrawal request in their dashboard.
+  </Step>
+  
+  <Step title="Approval or Rejection">
+    The Vault Authority can:
+    - **Approve**: Funds are released to the Owner's wallet
+    - **Reject**: Request is denied (Owner can create a new request)
+  </Step>
+</Steps>
+
+### Cancelling a Pending Withdrawal
+
+The Account Owner can cancel their own pending withdrawal request:
+
+1. Navigate to pending requests
+2. Click **Cancel** on the withdrawal request
+3. Confirm the cancellation
+
+<Tip>
+If you need to change the withdrawal amount, cancel the pending request and create a new one.
+</Tip>
+
+## Deactivating Vault Mode
+
+Only the Account Owner can initiate deactivation.
+
+<Steps>
+  <Step title="Initiate Deactivation">
+    As the Account Owner, navigate to vault settings and select **Deactivate Vault Mode**.
+  </Step>
+  
+  <Step title="Confirm Deactivation">
+    Approve the transaction in your wallet.
+  </Step>
+  
+  <Step title="Effects of Deactivation">
+    <Check>
+    - All trading restrictions are removed
+    - Pending withdrawal requests are cleared
+    - The Vault Authority is disconnected
+    - Your account returns to standard operation
+    </Check>
+  </Step>
+</Steps>
+
+<Warning>
+Deactivating Vault Mode clears all pending requests. Ensure there are no critical pending operations before deactivating.
+</Warning>
+
+## Managing Multiple Accounts
+
+A Vault Authority can manage multiple Owner accounts:
+
+- Each account appears separately in the Vault Authority's dashboard
+- Actions on one account do not affect others
+- Approvals and settings are isolated per account
+
+This allows organizations to use a single oversight wallet for multiple trading accounts.
+
+## Security Considerations
+
+<AccordionGroup>
+  <Accordion title="Choosing a Vault Authority">
+    Select a Vault Authority you trust completely:
+    - For personal accounts: Consider a hardware wallet you control
+    - For institutional use: Designate an authorized compliance officer
+    - Never use an address you don't have access to
+  </Accordion>
+  
+  <Accordion title="Backup Procedures">
+    Ensure both Owner and Vault Authority wallets have proper backups:
+    - Seed phrases stored securely
+    - Recovery procedures documented
+    - Multiple authorized personnel for institutional setups
+  </Accordion>
+  
+  <Accordion title="Emergency Access">
+    The Owner can always deactivate Vault Mode without Vault Authority approval. This is a safety feature to prevent lockout if the Vault Authority becomes unavailable.
+  </Accordion>
+  
+  <Accordion title="Testing First">
+    Before depositing significant assets:
+    - Test activation and deactivation
+    - Test the withdrawal approval flow
+    - Verify whitelist controls work as expected
+  </Accordion>
+</AccordionGroup>
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="What happens if my Vault Authority loses access?">
+    As the Account Owner, you can deactivate Vault Mode without Vault Authority approval. After deactivation, you regain full control of your account.
+  </Accordion>
+  
+  <Accordion title="Can the Vault Authority steal my funds?">
+    No. The Vault Authority can only approve or reject Owner-initiated withdrawal requests. They cannot initiate withdrawals or trade on your account.
+  </Accordion>
+  
+  <Accordion title="Can I change my Vault Authority?">
+    To change the Vault Authority:
+    1. Deactivate Vault Mode
+    2. Reactivate with the new Vault Authority address
+  </Accordion>
+  
+  <Accordion title="Do trading fees require approval?">
+    No. Trading fees are automatically deducted from executed trades. Only explicit withdrawals to your wallet require Vault Authority approval.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    Monitor your vault account balances
+  </Card>
+  <Card title="Deposits & Withdrawals" icon="money-bill-transfer" href="/account/deposits-withdrawals">
+    Understand the deposit and withdrawal process
+  </Card>
+  <Card title="Wallet Setup" icon="key" href="/account/wallet-setup">
+    Manage your connected wallet
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Trade within whitelist restrictions
+  </Card>
+</CardGroup>

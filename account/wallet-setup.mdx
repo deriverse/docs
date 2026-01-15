@@ -1,0 +1,265 @@
+---
+title: "Wallet Setup"
+description: "Connect and manage your Solana wallet on Deriverse"
+---
+
+Deriverse uses Solana wallets for authentication and transaction signing. This guide covers connecting your wallet, managing your session, and troubleshooting common issues.
+
+## Supported Wallets
+
+Deriverse supports the following Solana wallets:
+
+<CardGroup cols={3}>
+  <Card title="Phantom" icon="ghost" href="https://phantom.app">
+    Most popular Solana wallet with mobile and browser extensions
+  </Card>
+  <Card title="Solflare" icon="sun" href="https://solflare.com">
+    Feature-rich wallet with hardware wallet support
+  </Card>
+  <Card title="Explorer" icon="compass">
+    Basic wallet functionality for testing
+  </Card>
+</CardGroup>
+
+<Tip>
+We recommend **Phantom** or **Solflare** for the best experience. Install the browser extension before connecting.
+</Tip>
+
+## First-Time Connection
+
+### Welcome Screen
+
+When you first visit Deriverse, you'll see a welcome screen.
+
+<Steps>
+  <Step title="Start Trading">
+    Click the **"Start Trading"** button on the welcome screen.
+    
+    The welcome modal closes and you're taken to the main trading interface (Spot page with chart and orderbook).
+  </Step>
+</Steps>
+
+### Connecting Your Wallet
+
+<Steps>
+  <Step title="Click Connect Wallet">
+    Click the **"Connect Wallet"** button in the upper toolbar.
+  </Step>
+  
+  <Step title="Accept the Disclaimer">
+    On your first visit, a **Disclaimer modal** appears with legal terms.
+    
+    - Click **"Accept and Continue"** to proceed
+    - Or click **"Do not Accept"** to decline (you won't be able to connect)
+    
+    <Info>
+    If you decline, clicking "Connect Wallet" again will re-open the disclaimer.
+    </Info>
+  </Step>
+  
+  <Step title="Select Your Wallet">
+    The wallet selection modal shows available wallets: **Phantom, Solflare, Explorer**.
+    
+    Click on your installed wallet.
+    
+    <Note>
+    If you select a wallet that isn't installed, you'll be redirected to the wallet's installation page.
+    </Note>
+  </Step>
+  
+  <Step title="Approve Connection">
+    Your wallet extension opens a popup requesting connection approval.
+    
+    Click **"Connect"** or **"Approve"** in the wallet popup.
+    
+    <Check>
+    Once approved:
+    - The **"Connect Wallet"** button updates to show your wallet icon and partial address
+    - The **Balances** tab displays your token balances
+    - A "Start trading" notification appears
+    </Check>
+  </Step>
+</Steps>
+
+### What If I Reject the Connection?
+
+If you click **Cancel** in the wallet popup:
+- The wallet popup closes
+- A notification indicates the transaction was rejected
+- The UI remains in the "Connect Wallet" state
+- No connection is established
+
+You can try again by clicking "Connect Wallet" and selecting your wallet.
+
+## Subsequent Logins
+
+After your first connection, logging in is faster:
+
+<Steps>
+  <Step title="Click Connect Wallet">
+    Click the **"Connect Wallet"** button.
+  </Step>
+  
+  <Step title="Select Your Wallet">
+    Choose the same wallet you used previously.
+  </Step>
+  
+  <Step title="Auto-Connect">
+    If you've connected before, the system recognizes your wallet and connects immediately **without requiring another signature**.
+    
+    <Check>
+    You enter the connected state instantly with your wallet address and balances displayed.
+    </Check>
+  </Step>
+</Steps>
+
+<Info>
+If you've made a deposit and have a **Client ID**, your account data (balances, orders, trade history) loads automatically on reconnection.
+</Info>
+
+## Managing Your Connected Wallet
+
+### Viewing Wallet Details
+
+Click on your wallet address in the upper toolbar to open the wallet modal:
+
+- **Wallet logo**: Identifies which wallet is connected
+- **Full address**: Your complete wallet address
+- **Copy icon**: Copy the address to clipboard
+- **Disconnect button**: End your session
+
+### Copying Your Address
+
+<Steps>
+  <Step title="Open Wallet Modal">
+    Click your wallet address in the toolbar.
+  </Step>
+  
+  <Step title="Click Copy Icon">
+    Click the copy icon next to your address.
+    
+    <Check>
+    Your full wallet address is copied to the clipboard.
+    </Check>
+  </Step>
+</Steps>
+
+### Disconnecting
+
+<Steps>
+  <Step title="Open Wallet Modal">
+    Click your wallet address in the toolbar.
+  </Step>
+  
+  <Step title="Click Disconnect">
+    Click the **"Disconnect"** button.
+    
+    <Check>
+    - Your wallet address disappears
+    - The "Connect Wallet" button returns
+    - User-specific data (balances, orders) is hidden
+    - Settings cookies remain for your next visit
+    </Check>
+  </Step>
+</Steps>
+
+## Session Behavior
+
+### Page Reload
+
+Reloading the page will log you out. You'll need to reconnect your wallet after a refresh.
+
+### Switching Wallet Accounts
+
+If you switch accounts in your wallet extension (e.g., from Account A to Account B in Phantom):
+
+1. You're automatically logged out of the current session
+2. The UI resets to the "Connect Wallet" state
+3. Connect again to use the new account
+
+### Active Session Restrictions
+
+While connected, you cannot connect a different wallet without first disconnecting:
+- The "Connect Wallet" flow is only available when logged out
+- To switch wallets, disconnect first, then connect the new wallet
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Wallet popup doesn't appear">
+    Your browser may be blocking popups. Check your browser settings and allow popups from Deriverse.
+    
+    Also ensure:
+    - The wallet extension is properly installed
+    - The extension is enabled for this site
+    - Try refreshing the page
+  </Accordion>
+  
+  <Accordion title="Connection fails with no error">
+    Try these steps:
+    1. Refresh the Deriverse page
+    2. Unlock your wallet if it's locked
+    3. Check if the wallet extension needs an update
+    4. Clear browser cache and try again
+  </Accordion>
+  
+  <Accordion title="Wrong account connected">
+    1. Disconnect from Deriverse
+    2. In your wallet extension, switch to the correct account
+    3. Reconnect on Deriverse
+  </Accordion>
+  
+  <Accordion title="No internet connection">
+    If you try to connect without internet:
+    - The connection will fail
+    - Wait for your connection to restore and try again
+    - Check your network settings
+  </Accordion>
+  
+  <Accordion title="Wallet not in the selection list">
+    Deriverse currently supports Phantom, Solflare, and Explorer. If your wallet isn't listed:
+    - Install one of the supported wallets
+    - Check if your wallet has a Solana-compatible mode
+  </Accordion>
+</AccordionGroup>
+
+## Security Best Practices
+
+<Warning>
+Never share your wallet's seed phrase or private keys with anyone. Deriverse will never ask for this information.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Use a Hardware Wallet" icon="usb">
+    For large holdings, consider using Solflare with a Ledger device for added security.
+  </Card>
+  
+  <Card title="Verify Transactions" icon="magnifying-glass">
+    Always review transaction details in your wallet popup before approving.
+  </Card>
+  
+  <Card title="Disconnect When Done" icon="right-from-bracket">
+    Disconnect your wallet when finished trading, especially on shared devices.
+  </Card>
+  
+  <Card title="Keep Extensions Updated" icon="arrows-rotate">
+    Regularly update your wallet extension to get the latest security patches.
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Deposits & Withdrawals" icon="money-bill-transfer" href="/account/deposits-withdrawals">
+    Add funds to start trading
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Make your first trade
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    View your balances and positions
+  </Card>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Start trading on the spot market
+  </Card>
+</CardGroup>

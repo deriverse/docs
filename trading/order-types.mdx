@@ -1,0 +1,328 @@
+---
+title: "Order Types"
+description: "Complete reference for all order types available on Deriverse spot and perpetual markets"
+---
+
+Deriverse offers several order types to suit different trading strategies. Understanding when to use each type helps you execute trades more effectively.
+
+## Market Orders
+
+**Execute immediately at the best available price.**
+
+Market orders prioritize speed over price. Your order fills instantly against the current orderbook liquidity.
+
+### When to Use
+
+- You need to enter or exit a position immediately
+- The asset has sufficient liquidity and tight spreads
+- Speed is more important than getting the exact price
+
+### How It Works
+
+<Steps>
+  <Step title="Select Order Side">
+    Choose **Buy** or **Sell** in the order panel.
+  </Step>
+  
+  <Step title="Choose Market Type">
+    Click **Market** in the order type selector.
+  </Step>
+  
+  <Step title="Enter Quantity">
+    Specify the amount you want to trade.
+    
+    Review the estimation:
+    - **Filled**: Expected fill amount
+    - **Average Price**: Estimated execution price
+    - **Fees**: Trading fee
+    - **Impact**: Price impact on the market
+  </Step>
+  
+  <Step title="Execute">
+    Click the action button and confirm in your wallet.
+  </Step>
+</Steps>
+
+### Considerations
+
+<Warning>
+Market orders may experience **slippage** - the difference between expected and actual execution price. This is more likely with:
+- Large order sizes
+- Low liquidity markets
+- Volatile conditions
+</Warning>
+
+| Pros | Cons |
+|------|------|
+| Immediate execution | No price guarantee |
+| Simple to use | Potential slippage |
+| Guaranteed fill (if liquidity exists) | May pay more/receive less |
+
+---
+
+## Limit Orders
+
+**Execute at a specific price or better.**
+
+Limit orders give you price control. Your order only executes at your specified price or a more favorable one.
+
+### When to Use
+
+- You have a specific entry/exit price in mind
+- You're willing to wait for that price
+- You want to avoid slippage
+
+### How It Works
+
+<Steps>
+  <Step title="Select Order Side">
+    Choose **Buy** or **Sell**.
+  </Step>
+  
+  <Step title="Choose Limit Type">
+    Click **Limit** in the order type selector.
+  </Step>
+  
+  <Step title="Set Price">
+    Enter your desired price per token.
+    
+    - **Buy orders**: Set price at or below current market for resting order
+    - **Sell orders**: Set price at or above current market for resting order
+  </Step>
+  
+  <Step title="Enter Quantity">
+    Specify the amount you want to trade.
+  </Step>
+  
+  <Step title="Submit">
+    Click the action button and confirm.
+  </Step>
+</Steps>
+
+### Execution Behavior
+
+| Scenario | Result |
+|----------|--------|
+| Buy price ≥ Best Ask | Executes immediately (taker) |
+| Buy price < Best Ask | Rests in orderbook on Bid side (maker) |
+| Sell price ≤ Best Bid | Executes immediately (taker) |
+| Sell price > Best Bid | Rests in orderbook on Ask side (maker) |
+
+<Tip>
+**Taker** orders execute against existing liquidity and pay taker fees. **Maker** orders add liquidity to the orderbook and pay maker fees (often lower).
+</Tip>
+
+---
+
+## Time-In-Force Options
+
+Time-in-force determines how long your order remains active.
+
+### GTC (Good Till Cancelled)
+
+**Default behavior for limit orders.**
+
+Your order stays in the orderbook until:
+- Completely filled
+- You manually cancel it
+
+<AccordionGroup>
+  <Accordion title="Use Cases">
+    - Setting limit orders at target prices for future execution
+    - Building positions over time as price moves
+    - Placing take-profit or stop-loss style orders
+  </Accordion>
+  
+  <Accordion title="Orderbook Visibility">
+    GTC orders appear in the orderbook:
+    - **Buy orders** show on the Bid side (highlighted in green/yellow)
+    - **Sell orders** show on the Ask side (highlighted in red/rose)
+    
+    Your own orders are highlighted differently so you can identify them.
+  </Accordion>
+</AccordionGroup>
+
+### IOC (Immediate or Cancel)
+
+**Fill immediately or cancel the unfilled portion.**
+
+IOC orders execute whatever is available instantly and cancel any remainder.
+
+<Steps>
+  <Step title="Create Limit Order">
+    Set up a limit order with your desired price and quantity.
+  </Step>
+  
+  <Step title="Enable IOC">
+    Check the **IOC** checkbox in the order form.
+  </Step>
+  
+  <Step title="Submit">
+    Execute the order.
+  </Step>
+</Steps>
+
+**Behavior:**
+
+| Scenario | What Happens |
+|----------|--------------|
+| Full liquidity available | Order fully fills immediately |
+| Partial liquidity available | Fills what's available, cancels rest |
+| No liquidity at price | Order cancelled entirely |
+
+<Info>
+IOC orders **never** rest in the orderbook. They either fill immediately or are cancelled.
+</Info>
+
+**Use Cases:**
+- Executing against specific orderbook levels
+- Avoiding resting orders
+- Quick position entry without leaving unfilled orders
+
+---
+
+## Order Form Fields
+
+### For Market Orders
+
+| Field | Description |
+|-------|-------------|
+| **Quantity** | Amount of base token to buy/sell |
+
+Estimated values shown:
+- **Filled**: Expected execution amount
+- **Average Price**: Weighted fill price
+- **Fees**: Trading fee
+- **Impact**: Price movement from order
+
+### For Limit Orders
+
+| Field | Description |
+|-------|-------------|
+| **Price** | Price per unit of base token |
+| **Amount** | Quantity of base token |
+| **Total** | Auto-calculated (Price × Amount) |
+
+Estimated values shown:
+- **Filled**: Immediate fill amount (if any)
+- **Placed**: Amount that will rest in orderbook
+- **Average Price**: Estimated execution price
+- **Fees**: Trading fee
+- **Impact**: Price movement (if filling immediately)
+
+---
+
+## Order Management
+
+### Viewing Open Orders
+
+The **Open Orders** tab shows all your active limit orders:
+
+| Column | Description |
+|--------|-------------|
+| Pair | Trading pair |
+| Side | Buy or Sell |
+| Type | Order type |
+| Price | Limit price |
+| Amount | Original quantity |
+| Filled | Amount filled so far |
+| Remaining | Amount still open |
+| Status | Order status |
+
+### Cancelling Orders
+
+<Steps>
+  <Step title="Find Your Order">
+    Navigate to **Open Orders** tab.
+  </Step>
+  
+  <Step title="Click Cancel">
+    Click the **X** button next to the order.
+  </Step>
+  
+  <Step title="Confirm">
+    Approve the cancellation in your wallet.
+  </Step>
+</Steps>
+
+After cancellation:
+- Order removed from Open Orders
+- Order removed from Orderbook
+- Locked funds returned to your balance
+
+<Note>
+Cancelled orders do **not** appear in Trade History. Only filled (or partially filled) orders show in history.
+</Note>
+
+---
+
+## Trade History
+
+Executed trades appear in **Trade History** with:
+
+| Field | Description |
+|-------|-------------|
+| Pair | Trading pair |
+| Side | Taker Buy, Taker Sell, Maker Buy, or Maker Sell |
+| Filled Qty | Amount executed |
+| Avg Price | Execution price |
+| Fees | Trading fee charged |
+| Time | Execution timestamp |
+
+Click any trade to view detailed transaction info or navigate to the blockchain explorer.
+
+---
+
+## Order Confirmation Modal
+
+For additional safety, enable order confirmation:
+
+1. Toggle **Show confirmation** in order settings
+2. When placing an order, a confirmation modal appears
+3. Review all order details
+4. Click **Confirm** to proceed or **Cancel** to abort
+
+<Warning>
+If you cancel in the confirmation modal, no order is created and your form state remains unchanged.
+</Warning>
+
+---
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Use Limit Orders for Large Trades" icon="dollar-sign">
+    Avoid slippage on significant positions by using limit orders instead of market orders.
+  </Card>
+  
+  <Card title="Check Liquidity First" icon="chart-bar">
+    Review the orderbook depth before placing large orders. The Depth Chart helps visualize available liquidity.
+  </Card>
+  
+  <Card title="Consider IOC for Specific Levels" icon="clock">
+    Use IOC when you want to execute against specific orderbook levels without leaving a resting order.
+  </Card>
+  
+  <Card title="Enable Confirmation for Safety" icon="shield">
+    Turn on order confirmation to review details before committing, especially for large trades.
+  </Card>
+</CardGroup>
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Spot Trading" icon="arrow-right-arrow-left" href="/trading/spot">
+    Apply order types to spot market trading
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Use order types with leveraged positions
+  </Card>
+  <Card title="Interface Guide" icon="desktop" href="/reference/interface">
+    Learn the trading interface in detail
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    Track your orders and trade history
+  </Card>
+</CardGroup>

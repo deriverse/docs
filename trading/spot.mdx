@@ -1,0 +1,279 @@
+---
+title: "Spot Trading"
+description: "Buy and sell tokens instantly on the Deriverse spot market with market and limit orders"
+---
+
+Spot trading on Deriverse allows you to exchange tokens directly at current market prices or at prices you specify. The platform combines AMM liquidity with an orderbook for the best possible execution.
+
+## Understanding the Spot Interface
+
+When you open the Spot trading page, you'll see several key components:
+
+<CardGroup cols={2}>
+  <Card title="Price Chart" icon="chart-line">
+    Real-time price history with multiple timeframes (1m, 5m, 15m, 1h, 4h, 1D)
+  </Card>
+  <Card title="Orderbook" icon="book">
+    Live bids (buy orders) and asks (sell orders) with price levels
+  </Card>
+  <Card title="Order Form" icon="file-lines">
+    Place buy or sell orders with Market or Limit order types
+  </Card>
+  <Card title="Recent Trades" icon="clock-rotate-left">
+    Latest executed trades on the selected pair
+  </Card>
+</CardGroup>
+
+## Selecting a Trading Pair
+
+<Steps>
+  <Step title="Open Instrument Selector">
+    Click on the current trading pair (e.g., **SOL/USDC**) in the header to open the instrument selector.
+  </Step>
+  
+  <Step title="Choose Your Pair">
+    Select your desired trading pair from the list (e.g., **WNT/USDC**, **xBTC/USDC**).
+    
+    <Check>
+    The chart, orderbook, and recent trades update automatically to show data for the new pair.
+    </Check>
+  </Step>
+</Steps>
+
+<Info>
+When you switch pairs, your Open Orders and Trade History tabs show only orders and trades for the currently selected instrument.
+</Info>
+
+## Placing a Market Order
+
+Market orders execute immediately at the best available price. Use market orders when you want instant execution and are less concerned about the exact price.
+
+<Tabs>
+  <Tab title="Buy">
+    <Steps>
+      <Step title="Select Buy">
+        In the **Place Spot Order** panel, click the **Buy** button (highlighted in green).
+      </Step>
+      
+      <Step title="Choose Market Order">
+        Click **Market** in the order type selector (highlighted in blue).
+      </Step>
+      
+      <Step title="Enter Quantity">
+        Enter the amount of tokens you want to buy in the **Quantity** field.
+        
+        Review the estimation:
+        - **Filled (SOL)**: Amount expected to execute
+        - **Average Price**: Weighted execution price
+        - **Fees (USDC)**: Trading fee
+        - **Impact**: Price impact on the market
+      </Step>
+      
+      <Step title="Execute">
+        Click **Buy** and confirm the transaction in your wallet.
+        
+        <Check>
+        Your order executes immediately. SOL balance increases, USDC balance decreases. A record appears in Recent Trades and Trade History.
+        </Check>
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Sell">
+    <Steps>
+      <Step title="Select Sell">
+        In the **Place Spot Order** panel, click the **Sell** button (highlighted in red).
+      </Step>
+      
+      <Step title="Choose Market Order">
+        Click **Market** in the order type selector.
+      </Step>
+      
+      <Step title="Enter Quantity">
+        Enter the amount of tokens you want to sell in the **Quantity** field.
+      </Step>
+      
+      <Step title="Execute">
+        Click **Sell** and confirm the transaction in your wallet.
+        
+        <Check>
+        Your order executes immediately. SOL balance decreases, USDC balance increases (minus fees).
+        </Check>
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Placing a Limit Order
+
+Limit orders let you specify the exact price at which you want to trade. Your order remains open until it's filled or you cancel it.
+
+<Steps>
+  <Step title="Select Order Side">
+    Click **Buy** or **Sell** in the order panel.
+  </Step>
+  
+  <Step title="Choose Limit Order">
+    Click **Limit** in the order type selector.
+  </Step>
+  
+  <Step title="Set Price and Amount">
+    Enter your order details:
+    - **Price**: The price per token you're willing to pay/receive
+    - **Amount**: The quantity of tokens
+    - **Total**: Automatically calculated (Price x Amount)
+    
+    Review the estimation data for Filled, Placed, Average Price, Fees, and Impact.
+  </Step>
+  
+  <Step title="Submit Order">
+    Click **Buy** or **Sell** and confirm the transaction in your wallet.
+  </Step>
+</Steps>
+
+### Order Behavior
+
+<AccordionGroup>
+  <Accordion title="GTC (Good Till Cancelled)">
+    **Default behavior.** Your order stays open until:
+    - It's completely filled by matching orders
+    - You manually cancel it
+    
+    Your limit order appears in the Orderbook:
+    - **Buy orders** appear on the **Bid side** (highlighted in green/yellow)
+    - **Sell orders** appear on the **Ask side** (highlighted in red/rose)
+  </Accordion>
+  
+  <Accordion title="IOC (Immediate or Cancel)">
+    Check the **IOC** checkbox to make your order fill immediately or cancel.
+    
+    - Executes against available liquidity instantly
+    - Any unfilled portion is cancelled immediately
+    - Does **not** remain in the orderbook
+    
+    Use IOC when you want immediate execution without leaving resting orders.
+  </Accordion>
+</AccordionGroup>
+
+## Managing Open Orders
+
+View and manage your active orders in the **Open Orders** tab below the chart.
+
+### Viewing Your Orders
+
+Each open order displays:
+- Trading pair
+- Side (Buy/Sell)
+- Order type
+- Price
+- Original and remaining amount
+- Order status
+
+### Cancelling an Order
+
+<Steps>
+  <Step title="Find Your Order">
+    Navigate to the **Open Orders** tab.
+  </Step>
+  
+  <Step title="Click Cancel">
+    Click the **X** button next to the order you want to cancel.
+  </Step>
+  
+  <Step title="Confirm">
+    Approve the cancellation transaction in your wallet.
+    
+    <Check>
+    The order is removed from both Open Orders and the Orderbook. Your locked funds are returned.
+    </Check>
+  </Step>
+</Steps>
+
+<Tip>
+You can cancel multiple orders at once by clicking the cancel button next to each order. Each cancellation requires a separate wallet confirmation.
+</Tip>
+
+## Trade History
+
+The **Trade History** tab shows all your executed trades with details:
+
+| Field | Description |
+|-------|-------------|
+| Pair | Trading pair (e.g., SOL/USDC) |
+| Side | Taker Buy, Taker Sell, Maker Buy, or Maker Sell |
+| Filled Qty | Amount of tokens traded |
+| Avg Price | Execution price |
+| Fees | Trading fee charged |
+| Time | When the trade executed |
+
+<Note>
+- **Taker** trades occur when you execute against existing orders
+- **Maker** trades occur when someone fills your limit order
+</Note>
+
+Click on any trade to view the detailed transaction report or navigate to the blockchain explorer.
+
+## Order Confirmation
+
+For added safety, you can enable order confirmation:
+
+<Steps>
+  <Step title="Enable Confirmation">
+    Toggle **Show confirmation** in the order form settings.
+  </Step>
+  
+  <Step title="Review Order">
+    When you click Buy/Sell, a confirmation modal appears showing:
+    - Order details matching your form inputs
+    - Estimated execution values
+  </Step>
+  
+  <Step title="Confirm or Cancel">
+    - Click **Confirm** to proceed with the order
+    - Click **Cancel** to return to the form without placing the order
+  </Step>
+</Steps>
+
+<Warning>
+Cancelled confirmations do not create orders. Your form state remains unchanged so you can adjust and try again.
+</Warning>
+
+## Charts and Visualization
+
+### Chart Modes
+
+Switch between different chart views using the tabs above the chart:
+
+| Mode | Description |
+|------|-------------|
+| **Spot Chart** | Candlestick price chart with timeframe options |
+| **Depth Chart** | Visual representation of orderbook depth |
+| **Details** | Detailed market information |
+
+### Using the Depth Chart
+
+The Depth Chart visualizes orderbook liquidity:
+- **Left side (green)**: Cumulative buy orders (bids)
+- **Right side (red)**: Cumulative sell orders (asks)
+- Your limit orders appear at their corresponding price levels
+
+<Tip>
+Use the Depth Chart to assess market liquidity before placing large orders. Wide gaps indicate thin liquidity and potential price impact.
+</Tip>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Order Types" icon="list-check" href="/trading/order-types">
+    Deep dive into all available order types and their use cases
+  </Card>
+  <Card title="Perpetual Trading" icon="chart-line" href="/trading/perpetuals">
+    Trade with leverage using perpetual swaps
+  </Card>
+  <Card title="Liquidity Pools" icon="droplet" href="/trading/liquidity-pools">
+    Provide liquidity and earn trading fees
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/account/portfolio">
+    Track your balances and trade history
+  </Card>
+</CardGroup>
